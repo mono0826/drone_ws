@@ -1,0 +1,29 @@
+<launch>
+<!-- 在设置odom_topic之前先确定定位来源 1:gazebo 2:vins 3:mocap 4:gps -->
+	<arg name="source" default="1"/>
+	<!-- freq：odom频率设置 0:默认原话题发布频率 !=0 手动设置频率 -->
+	<arg name="freq" default="0.0"/>
+	<arg name="odom" default="/uav1/gazebo/pose"/>
+	<arg name="vel" default="/uav1/gazebo/vel"/>
+	<arg name="acc" default="/Null"/>
+
+	<arg name="uav_name" default="drone"/>
+	<arg name="uav_id" default="0"/>
+
+
+	<node pkg="vision_server" type="vision_server_node" name="vision_server_$(arg uav_name)$(arg uav_id)" output="screen">
+			
+			<!-- <remap from="~odom" to="/vins_fusion/imu_propagate" /> -->
+			<param name="uav_name" value="$(arg uav_name)" />
+			<param name="uav_id" value="$(arg uav_id)" />
+
+			<param name="OdomSource" value="$(arg source)" />
+			<param name="odom_pub_freq" value="$(arg freq)" />
+
+			<remap from="~odom" to="$(arg odom)" />
+			<remap from="~vel" to="$(arg vel)" />
+			<remap from="~acc" to="$(arg acc)" />
+
+	</node>
+ 
+</launch>

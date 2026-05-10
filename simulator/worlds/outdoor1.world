@@ -1,0 +1,108 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="default">
+    <!-- A global light source -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- 添加草坪 -->
+    <!-- 整个场地设置为30mx10m -->
+    <include>
+      <uri>model://grass_dry30mx10m</uri>
+      <pose>15 0 0 0 0 0</pose>
+    </include>
+    <!-- 起飞区域 -->
+    <include>
+      <uri>model://rectangle1mx5mx0.01mx0.2m</uri>
+      <pose>3 0 0 0 0 0</pose>
+    </include>
+    
+    <!-- 添加草坪上的数字和字母标签 -->
+    <!-- 数字和字母所放区域为: x :-115～185  y : -50~50-->
+    <include>
+      <uri>model://2</uri>
+      <!-- pose x y z roll(x) pitch(y) yaw(z)  -->
+      <pose>5.25 3 0 0 1.57 3.14</pose>
+    </include>
+    <include>
+      <uri>model://1</uri>
+      <!-- pose x y z roll(x) pitch(y) yaw(z)  -->
+      <pose>15.25 9 0 0 1.57 3.14</pose>
+    </include>
+    <include>
+      <uri>model://3</uri>
+      <!-- pose x y z roll(x) pitch(y) yaw(z)  -->
+      <pose>25.25 -8 0 0 1.57 3.14</pose>
+    </include>
+    <!-- 2m圆环 -->
+    <!-- <include>
+      <name>Ring2m_1</name>
+      <uri>model://Ring2m</uri>
+      <pose>8 0 0 0 0 0</pose>
+    </include> -->
+    
+    <include>
+      <uri>model://z</uri>
+      <pose>16.75 4 0 0 1.57 3.14</pose>
+    </include>
+    <!-- 2m圆环 -->
+    <!-- <include>
+      <name>Ring2m_x</name>
+      <uri>model://Ring2m</uri>
+      <pose>-3 1 0 0 0 0</pose>
+    </include> -->
+
+    <include>
+      <uri>model://rectangle8mx22.5mx0.01mx0.2m</uri>
+      <pose>17.75 0 0 0 0 1.57</pose>
+    </include>
+
+    <!-- 定义地球坐标系统 -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>38.161479</latitude_deg>
+      <longitude_deg>-122.454630</longitude_deg>
+      <elevation>488.0</elevation>
+    </spherical_coordinates>
+
+    <!-- 定义场景 -->
+    <scene>
+      <grid>0</grid>
+      <origin_visual>0</origin_visual>
+      <ambient>0.592 0.624 0.635 1</ambient>
+      <sky>
+        <clouds> 
+          <speed>12</speed>
+        </clouds>
+      </sky>
+      <background>0.35 0.35 0.35 1</background>
+      <shadows>1</shadows>
+    </scene>
+
+    <!-- 定义物理引擎的设置 -->
+    <physics name='default_physics' default='0' type='ode'>
+      <gravity>0 0 -9.8066</gravity>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>10</iters>
+          <sor>1.3</sor>
+          <use_dynamic_moi_rescaling>0</use_dynamic_moi_rescaling>
+        </solver>
+        <constraints>
+          <cfm>0</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>100</contact_max_correcting_vel>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+      <magnetic_field>6.0e-6 2.3e-5 -4.2e-5</magnetic_field>
+    </physics>
+
+  </world>
+</sdf>
+

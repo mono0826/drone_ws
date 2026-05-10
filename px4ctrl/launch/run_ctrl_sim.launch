@@ -1,0 +1,29 @@
+<launch>
+	<arg name="uav_name" default="drone"/>
+	<arg name="uav_id" default="0"/>
+	
+	<include file="$(find vision_server)/launch/vision_server.launch">
+		<arg name="uav_name" value="$(arg uav_name)"/>
+		<arg name="uav_id" value="$(arg uav_id)"/>
+
+		<!-- 在设置odom_topic之前先确定定位来源 1:gazebo 2:vins 3:mocap 4:gps -->
+		<arg name="source" default="1"/> 
+		<!-- 在ctrl_param_fpv.yaml文件更改uav_name+uav_id -->
+		<!-- 注意这里只需要改这个odom话题，该节点会将其转发为(uav_name+uav_id)/vision_server/odom，其他节点都写死订阅的(uav_name+uav_id)/vision_server/odom -->
+		<arg name="odom" default="/$(arg uav_name)$(arg uav_id)/gazebo/pose"/> 
+		<!-- 使用动捕时需要设置vel，gazebo仿真不要设置 -->
+		<arg name="vel" default="/Null"/>
+	</include>
+
+	<include file="$(find simulator)/launch/drone_sim_1uav.launch">
+		<arg name="uav_id" value="$(arg uav_id)"/>
+		<arg name="uav_name" value="$(arg uav_name)"/>
+	</include>
+
+	<node pkg="px4ctrl" type="px4ctrl_node" name="px4ctrl_$(arg uav_name)$(arg uav_id)" output="screen">
+		<param name="uav_name" value="$(arg uav_name)"/>
+		<param name="uav_id" value="$(arg uav_id)"/>
+        <rosparam command="load" file="$(find px4ctrl)/config/ctrl_param_fpv.yaml" />
+	</node>
+ 
+</launch>
